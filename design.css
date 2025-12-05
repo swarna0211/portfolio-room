@@ -1,0 +1,674 @@
+/* Full screen overlay with the blur */
+.intro-layer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999; 
+    
+    /* THE BLURRED VIEW EFFECT */
+    background: rgba(75, 36, 84, 0.4); 
+    backdrop-filter: blur(20px);       
+    -webkit-backdrop-filter: blur(15px);
+    
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: all 1.2s ease-in-out; 
+}
+
+/* styling for the Intro Card to make it bigger/centered */
+.intro-card {
+    background: radial-gradient(rgb(255, 255, 255), rgba(162, 101, 174, 0.5));
+    width: 700px; 
+    padding: 50px;
+    border-radius: 15px;
+    border: 4px solid #154040;
+    box-shadow: 0 0 50px 35px rgba(166, 94, 169, 0.6); 
+    text-align: center;
+    transform: scale(1);
+    transition: transform 0.5s;
+}
+
+.start-btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    font-size: 1.2rem;
+    font-family: 'Courier New', Courier, monospace;
+    font-weight: bold;
+    background: #ad5add;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(129, 50, 175, 0.4);
+}
+
+.start-btn:hover {
+    background: #5e1e82;
+    transform: translateY(-2px);
+}
+
+/* The "Hidden" State */
+.intro-layer.hidden {
+    opacity: 0;
+    pointer-events: none;
+    backdrop-filter: blur(0px); /* Animate the blur away! */
+}
+
+.intro-layer.hidden .intro-card {
+    transform: scale(0.8); /* Shrink effect when closing */
+}
+
+
+
+
+
+
+/*-------- HAMBURGER MENU -----------*/
+
+.hamburger {
+    position: fixed;
+    left: 20px;
+    top: 20px;
+    font-size: 26px;
+    background: rgba(95, 8, 8, 0.6);
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s ease;
+    z-index: 2000;
+}
+
+.hamburger:hover {
+    box-shadow: 0 0 10px 10px rgba(191, 90, 171, 0.742);
+    background-color: #a33e3e;
+}
+
+.side-menu {
+    position: fixed;
+    left: -250px;
+    top: 0;
+    width: 70%;
+    max-width: 250px;
+    height: 100%;
+    background: rgba(44, 116, 121, 0.95);
+    box-shadow: 10px 0 30px rgba(0, 0, 0, 0.7);
+    border-right: 5px solid rgb(5, 63, 55);
+    padding-top: 80px;
+    transition: 0.4s ease;
+    z-index: 999;
+}
+
+.side-menu ul {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.side-menu ul li {
+    margin: 20px 0;
+}
+
+.side-menu ul li {
+    text-decoration: none;
+    color: aliceblue;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 1rem;
+    padding: 10px 20px;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.side-menu ul li:hover {
+    background: rgba(197, 135, 245, 0.4);
+    border-left: 5px solid rgba(197, 135, 245, 1);
+}
+
+
+/* --- 1. THEME VARIABLES --- */
+        :root {
+            /* Day Mode */
+            --wall-bg: linear-gradient(#ebbade,  #dfd8dd); 
+            --window-sky: #51d0fb; 
+            --curtain-color:linear-gradient(180deg, #629b90 , #2c7a5f, #0a5c4d);
+            --desk-color: linear-gradient(180deg, #a97a69, #703d2f);
+            --desklegcolor: #5d4037;
+            --text-color: #170c0a;
+            --glow-strength: 0px;
+            --postercolor: #ffffff;
+            --certcolor: #f4ebd0;
+            --plantcolor: linear-gradient(180deg, #4caf50, #226025);
+            --potcolor:linear-gradient(180deg, #8b5e3c, #513127);
+            --lampcolor: #eaee78;
+            --lamptopshadow: 0 7px 10px rgba(20, 20, 18, 0.942);
+            --fairyshadow: 0 0 10px #483249;
+            --standcolor: #0976b9;
+            --phoneShadow: -2px 7px 7px rgba(59, 19, 22, 0.942);
+            --laptopshadow: -10px 12px 15px rgba(62, 23, 23, 0.789);
+            --certShadow: -10px 0 15px rgba(108, 64, 112, 0.742);
+            --shelfshadow: -23px 7px 11px rgba(108,64,112,0.6);
+            --stackshadow: 0 0 20px 3px rgba(50, 14, 14, 0.8);
+        }
+
+        body.night-mode {
+            /* Night Mode */
+            --wall-bg:linear-gradient( #735174,#d5b2ce,#d5b2ce,#524457); 
+            --window-sky: #0a377a; 
+            --curtain-color: linear-gradient(180deg,  #257966, #68b9ae);
+            --desk-color: #6b4d46;
+            --desklegcolor: #31231d;
+            --text-color: #313a40;
+            --glow-strength: 20px;
+            --postercolor: #f6f9d9; 
+            --certcolor: #fafbd6;
+            --plantcolor: linear-gradient(180deg, #7caa5b, #1b5122);
+            --potcolor: linear-gradient(180deg, #6d4c41, #3e2723);
+            --lampcolor: #fefcf7;
+            --standcolor: #268ca3;
+            --phoneShadow: 2px 0 7px rgba(1, 15, 26, 0.707);
+            --laptopshadow: 15px 7px 12px rgba(0, 8, 15, 0.619);
+            --certShadow: 0 -3px 5px rgba(27, 25, 6, 0.7);
+            --shelfshadow: 7px -10px 15px rgba(0,0,0,0.6);
+            --stackshadow: 0 0 5px rgba(0,0,0,0.4);
+        }
+
+        * { box-sizing: border-box; transition: all 0.5s ease; }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            background: var(--wall-bg);
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--text-color);
+        }
+
+
+
+ /* ----------- 2. BLUR WRAPPER (This gets blurred) ------------ */
+        .main-scene {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transition: filter 0.4s ease-in-out;
+            background-size: 20px 20px;
+        }
+
+       
+        .main-scene.blur {
+            filter: blur(8px);
+            pointer-events: none; 
+        }
+
+/*================== 3. ROOM LAYOUT ==================== */
+
+/*------------ WINDOW AREA -------------*/
+  .window-area {
+            position: absolute; 
+            top: 5%; 
+            right: 5%;
+            width: 35%; 
+            height: 60%;
+            background: var(--window-sky);
+            border: 15px solid #5d4037;
+            box-shadow: 0 0 7px 7px rgba(108, 64, 112, 0.67); 
+            overflow: hidden; 
+            z-index: 1;
+        }
+
+.curtain {
+            position: absolute; 
+            top: 0; 
+            height: 100%; 
+            width: 30%;
+            background: var(--curtain-color);
+        }
+
+.curtain.left { 
+            left: 0; 
+            border-radius: 0 0 50px 0;
+            transform-origin: top left; 
+            box-shadow: 4px 0 10px rgba(0,0,0,0.25);
+        }
+
+.curtain.right { 
+            right: 0; 
+            border-radius: 0 0 0 50px;
+            transform-origin: top right;
+            box-shadow: -4px 0 10px rgba(0,0,0,0.25); 
+        }
+
+.curtain.left:hover{ 
+            transform: scaleX(0.8);
+            transition: transform 1s;
+        }
+
+.curtain.right:hover{ 
+            transform: scaleX(0.8);
+            transition: transform 1s;
+        }
+
+
+/*------------ DESK AREA -------------*/
+.desk {
+    position: absolute;
+    bottom: 8%;
+    left: 50%;
+    transform: translateX(-50%); 
+}
+
+/* Top surface */
+.desk-top {
+    width: 1000px;         
+    height: 80px;        
+    background: var(--desk-color);
+    border: 4px solid #5d4037;
+    border-bottom: none;
+    clip-path: polygon(15% 0%, 85% 0%, 100% 100%, 0% 100%);
+    box-sizing: border-box;
+}
+
+/* Front panel */
+.desk-front {
+    width: 1000px;         
+    height: 30px;         
+    background: #3d241b;
+    border: 4px solid #5d4037;
+    border-top: none;
+    box-sizing: border-box;
+}
+
+/*-- Desk Legs */
+.desk-legleft {
+    position: absolute;
+    height : 100px;
+    width: 30px;
+    background: var(--desklegcolor);
+    left: 15%;
+    top: 100%;
+}
+
+
+.desk-legright {
+    position: absolute;
+    height : 100px;
+    width: 30px;
+    background: var(--desklegcolor);
+    right: 15%;
+    top: 100%;
+}
+
+
+/*------------ PLANT AREA -------------*/
+.plant {
+    position: absolute;
+    top: 85%;/* same baseline as desk */
+    width: 140px;
+    height: 250px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 0;
+}
+
+.plant-pot {
+    width: 120px;
+    height: 70px;
+    background: var(--potcolor);
+    border: 4px solid #4a3328;
+    clip-path: polygon(
+                0% 0%,     /* top left (wide)  */
+                100% 0%,   /* top right (wide) */
+                80% 100%,  /* bottom right (narrow) */
+                20% 100%   /* bottom left (narrow)  */
+          );
+
+    box-sizing: border-box;
+    box-shadow: 0 0 10px rgba(37, 35, 38, 0.742);
+}
+
+.plant-top {
+    width: 100px;
+    height: 65px;
+    background: var(--plantcolor);           /* deep green */
+    border-radius: 130px 130px 0 0; /* perfect semicircle */
+    margin-bottom: -10px;          /* sink into pot slightly */
+    box-shadow: 0 0 10px rgba(37, 35, 38, 0.742);
+}
+.plant-left {
+    left: 5%;
+}
+
+.plant-right {
+    right: 5%;
+}
+
+
+
+/*------------ TABLE LAMP AREA -------------*/
+.tablelamp {
+        position: absolute;
+        bottom:2%;
+        left:29%;
+        width: 140px;
+        height: 250px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 300;
+        overflow: visible;
+    }
+
+.tablelamp .lamp-stand {
+          width: 60px;
+          height: 65px;
+          background: var(--standcolor);           
+          margin-bottom: -10px;          
+          box-shadow: 0 10px 15px rgba(48, 8, 8, 0.742);
+        }
+
+.tablelamp .lamp-top {
+           width: 120px;
+           height: 70px;
+           background: var(--lampcolor);
+           clip-path: polygon(
+                20% 0%,     
+                80% 0%,   
+                100% 100%,  
+                0% 100%   
+          );
+         box-sizing: border-box;
+         box-shadow: var(--lamptopshadow);
+         z-index: 20;
+        }
+
+body.night-mode .lamp-top{ 
+            background: var(--lampcolor); 
+            position: relative;
+            z-index: 20;
+            box-shadow:0 0 25px rgba(255, 240, 200, 1),
+                    0 0 60px rgba(255, 230, 180, 0.8),
+                    0 0 120px rgba(255, 200, 150, 0.6);          
+        }
+
+.lamp-glow {
+            position: absolute;
+            top: -40px;
+            width: 300px;
+            height: 200px;
+            background: radial-gradient(
+                circle,
+                rgba(255, 240, 200, 0.9) 0%,
+                rgba(255, 220, 150, 0.6) 40%,
+                rgba(255, 200, 120, 0.1) 80%,
+                transparent 100%
+           );
+           border-radius: 50%;
+           filter: blur(25px);
+           z-index: -1;   /* puts glow behind lamp but above desk */
+           pointer-events: none;
+           opacity: 0;
+           transition: opacity 0.5s ease;
+        }
+
+body.night-mode .lamp-glow { opacity: 1; }
+
+
+
+
+
+/* -=-=-=-= 4. INTERACTIVE ITEMS -=-=-=-=-= */
+.item{ 
+            position: absolute; 
+            cursor: pointer; 
+            z-index: 20; 
+        }
+.item:hover { 
+            transform: scale(1.05) translateY(-5px); }
+
+/*--------- Wall Collage (Hobbies)---------- */
+ .wall-poster {
+            top: 25%; 
+            left: 10%; 
+            width: 10%; 
+            height: 20%;
+            background: var(--postercolor); 
+            padding:7px;
+            border: 5px solid #2d0707;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 120%;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center;
+            box-shadow: -10px 0 15px rgba(108, 64, 112, 0.742);
+        }
+
+/*------------- Certificate (Academics)------------- */
+.certificate {
+            top: 25%; 
+            left: 35%; 
+            width: 120px; 
+            height: 80px;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            background: var(--certcolor); 
+            border: 4px solid #094044;
+            display: flex; 
+            justify-content: center; 
+            align-items: center;
+            box-shadow: var(--certShadow);
+            color: var(--text-color);
+        }
+
+/* --------------- WALL SHELF ---------------- */
+
+.wall-shelf {
+    position: absolute;
+    top: 47%;                 
+    left: 33%;               
+    width: 20%;
+    height: 90px;
+    background: #5c3a27;
+    border: 6px solid #3a2518;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-around;
+    padding: 8px;
+    box-shadow: var(--shelfshadow);
+    z-index: 10;
+}
+
+/* Each stack inside shelf */
+.shelf-stack {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+/* Spine of books (side-view) */
+.book-spine {
+    width: 70px;              /* thin spine */
+    height: 20px;             /* height of book */
+    background: #777;
+    border-radius: 3px;
+    border: 1px solid rgba(0,0,0,0.3);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    font-size: 10px;
+    color: white;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: var(--stackshadow);
+}
+
+.book-spine:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.6);
+}
+
+/* Spine colors */
+.red { background: #ae3634; }
+.blue { background: #832607; }
+.green { background: #127453; }
+.purple { background: #197d96; }
+.yellow { background: #0a6193; color:black; }
+.teal { background: #957515; }
+.orange { background: #a66414; }
+
+       
+/* ------- Phone (Contact)------- */
+.phone-container {
+            bottom: 15%; 
+            left: 42%; 
+            width: 80px; 
+            height: 40px;
+            background: #395765; 
+            border-radius: 5px; 
+            border: 2px solid #03192b;
+            box-shadow: var(--phoneShadow);
+        }
+.phone-container:hover { box-shadow: 0 0 20px #29b6f6; background: #81d4fa; }
+
+/* -------- LAPTOP (About Me) -------- */
+.laptop { 
+            bottom: 15%; 
+            right: 35%; 
+            width: 180px; 
+            height: 110px;
+        }
+.screen {
+            width: 100%; 
+            height: 85%; 
+            background: #38535f;
+            border: 4px solid #212c31; 
+            border-radius: 5px 5px 0 0;
+            position: relative; 
+            overflow: hidden; 
+            transition: 0.3s;
+        }
+.base { 
+            width: 120%; 
+            margin-left: -10%; 
+            height: 15%; 
+            background: #1e2a30; 
+            border-radius: 0 0 5px 5px; 
+            box-shadow: var(--laptopshadow); 
+        }
+        
+/* Laptop Specific Glow on Hover */
+.laptop:hover .screen {
+            background: #81d4fa; /* Lighter screen */
+            box-shadow: 0 0 25px #2196f3; /* Blue Glow */
+            border-color: #2196f3;
+        }
+/* Night mode laptop glow defaults */
+body.night-mode .screen { 
+            background: #1565c0; 
+            box-shadow: 0 0 20px rgba(33, 150, 243, 0.5); }
+
+
+/*----- Fairy Lights ----- */
+.lights-string {
+            position: absolute; 
+            top: 10%; 
+            left: 0; 
+            width: 100%; 
+            height: 50px;
+            display: flex; 
+            justify-content: space-around; 
+            pointer-events: none;
+        }
+.light { 
+            width: 20px; 
+            height: 20px; 
+            border-radius: 50%; 
+            box-shadow: var(--fairyshadow);
+            background: radial-gradient(#ffffff,#e9e55f); 
+            margin-top: 10px; 
+        }
+
+body.night-mode .light { 
+            background: #f7e98a; 
+            box-shadow: 0 0 15px #e8e7d4; 
+            animation: twinkle 2s infinite alternate; 
+        }
+        @keyframes twinkle { from { opacity: 0.3; } to { opacity: 1;} }
+
+/* ============== Theme Switch ============== */
+        .theme-toggle {
+            position: absolute; 
+            top: 20px; 
+            right: 20px; 
+            padding: 10px 15px;
+            background: rgba(93, 14, 14, 0.8); 
+            cursor: pointer; 
+            z-index: 100;
+            font-weight: bold; 
+            font-family:Verdana, Geneva, Tahoma, sans-serif;
+            box-shadow: 0 0 10px 5px rgba(50, 33, 47, 0.742);
+            color: white; 
+            border-radius: 15px;
+        }
+
+/* =========== 5. POPUP CARD (MODAL) =========== */
+        .modal-overlay {
+            position: fixed; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%;
+            z-index: 999; /* Sits on top of everything */
+            display: none; 
+            justify-content: center; 
+            align-items: center;
+        }
+        
+        .info-card {
+            background: radial-gradient(rgb(255, 255, 255), rgba(162, 101, 174, 0.8));
+            width: 400px;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 0 40px 40px rgba(162, 101, 174, 0.7);
+            text-align: center;
+            position: relative;
+            transform: translateY(20px);
+            opacity: 0;
+            transition: all 0.4s ease;
+            border: 4px solid #0e5356;
+        }
+
+        .modal-overlay.active { display: flex; }
+        /* Animation for card popping up */
+        .modal-overlay.active .info-card { transform: translateY(0); opacity: 1; }
+
+        .card-title { 
+            font-size: 24px; 
+            border-bottom: 2px solid #8f12a0; 
+            margin-bottom: 15px; 
+            padding-bottom: 10px; 
+        }
+        .card-content { 
+            font-size: 16px; 
+            font-weight: 700;
+            line-height: 1.6; 
+            color: #0d0d0d; 
+        }
+        .close-btn {
+            position: absolute; 
+            top: 15px; 
+            right: 20px;
+            font-size: 20px; 
+            font-weight: bold; 
+            cursor: pointer; 
+            color: #222121;
+        }
+        .close-btn:hover { color: #000; }
+

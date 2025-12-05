@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="design.css">
+    <title>My Creative Workspace</title>        
+</head>
+
+
+<body>
+<div id="intro-layer" class="intro-layer">
+    <div class="intro-card">
+        <h1 class="card-title">Welcome to My Workspace!</h1>
+        <div class="card-content">
+            <p>
+                Hi, I'm Swarnava. <br><br>
+                Explore the objects of the room to have a 
+                sneak peek inside my world. Every object tells a story about me - my skills, interests, and aspirations.
+            </p>
+            <br>
+            <button class="start-btn" onclick="startExperience()">Get Started</button>
+        </div>
+    </div>
+</div>
+<script>
+    function startExperience() {
+    // 1. Fade out the overlay
+    document.getElementById('intro-layer').classList.add('hidden');
+    
+    // 2. Optional: If you want to force Day/Night mode on start
+    // document.body.classList.add('night-mode'); 
+}
+</script>
+<script>
+function toggleMenu() {
+    const menu = document.getElementById("sideMenu");
+    if (menu.style.left === "0px") {
+        menu.style.left = "-250px";  // close
+    } else {
+        menu.style.left = "0px";     // open
+    }
+}
+</script>
+
+     <!-- HAMBURGER MENU BUTTON -->
+   <div class="navbar">
+    <div class="hamburger" onclick="toggleMenu()">☰</div>
+</div>
+
+  <!-- LEFT SIDE MENU -->
+ <div id="sideMenu" class="side-menu">
+     <ul>
+        <li>About - laptop</li>
+        <li>Academics - 🎓</li>
+        <li>Skills - book stack 1 & 2</li>
+        <li>Projects - book stack 3</li>
+        <li>Contact - phone</li>
+    </ul>
+ </div>
+
+    <div class="main-scene" id="scene">
+        
+        <button class="theme-toggle" onclick="toggleTheme()">☀️Day / 🌕Night</button>
+
+        <div class="lights-string">
+            <div class="light"></div><div class="light"></div><div class="light"></div>
+            <div class="light"></div><div class="light"></div><div class="light"></div>
+            <div class="light"></div><div class="light"></div><div class="light"></div>
+        </div>
+
+        <div class="item wall-poster" onclick="openCard('hobbies')">
+            Always listen to your heart.
+        </div>
+
+        <div class="item certificate" onclick="openCard('academics')">
+            <div class="ribbon"><p align="center" style="font-size: 50px; margin: 0;">🎓</p></div>
+        </div>
+ 
+        <!-- Shelf under Academics -->
+<div class="wall-shelf">
+    <div class="shelf-stack">
+        <div class="book-spine red" onclick="openCard('shelf1')">DBMS-I</div>
+        <div class="book-spine blue" onclick="openCard('shelf1')">DBMS-II</div>
+    </div>
+
+    <div class="shelf-stack">
+        <div class="book-spine green" onclick="openCard('shelf2')">DSA</div>
+        <div class="book-spine purple" onclick="openCard('shelf2')">Languages</div>
+        <div class="book-spine yellow" onclick="openCard('shelf2')">Frontend</div>
+    </div>
+
+    <div class="shelf-stack">
+        <div class="book-spine teal" onclick="openCard('shelf3')">Project-I</div>
+        <div class="book-spine orange" onclick="openCard('shelf3')">Project-II</div>
+    </div>
+</div>
+
+   <div class="tablelamp">
+        <div class="lamp-glow"></div>
+        <div class="lamp-top"></div>
+        <div class="lamp-stand"></div>     
+   </div>
+
+
+        <div class="window-area">
+            <div class="curtain left"></div>
+            <div class="curtain right"></div>
+        </div>
+
+       <div class="desk">
+          <div class="desk-top"></div>
+          <div class="desk-front"></div>
+          <div class="desk-legleft"></div>
+          <div class="desk-legright"></div>
+       </div>
+
+
+        <div class="item phone-container" onclick="openCard('contact')"></div>
+
+        <div class="item laptop" onclick="openCard('bio')">
+            <div class="screen"></div>
+            <div class="base"></div>
+        </div>
+
+        <div class="plant plant-left">
+            <div class="plant-top"></div>
+            <div class="plant-pot"></div>
+        </div>
+
+      <div class="plant plant-right">
+           <div class="plant-top"></div>    
+           <div class="plant-pot"></div>
+      </div>
+
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay" onclick="closeCardOutside(event)">
+        <div class="info-card">
+            <span class="close-btn" onclick="closeCard()">X</span>
+            <h2 class="card-title" id="card-title">Title</h2>
+            <div class="card-content" id="card-text">
+                Info goes here...
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // DATA: content for each item
+        const data = {
+            bio: {
+                title: "About Me",
+                text: "Hello! I'm a Computer Science Engineering student with a deep love for Art. I believe in building things from scratch to truly understand the 'why' behind the code. This desk is my digital sanctuary."
+            },
+            academics: {
+                title: "Academic Journey",
+                text: "B.Tech in Computer Science<br>CGPA: 8.06 / 10. <br> Higher secondary: 94%<br> Secondary: 97% "
+            },
+            contact: {
+                title: "Let's Connect",
+                text: "I'm open for internships and creative projects.<br><br>📧 swarnavasaha28@gmail.com"
+            },
+            hobbies: {
+                title: "My World",
+                text: "When I'm not coding, I'm painting murals, watching Spy x Family, or listening to lo-fi beats. I believe in finding the hidden lesson in everything."
+            },
+
+            shelf1: {
+                title: "DBMS",
+                text: "MySQL"
+            },
+
+            shelf3: {
+                title: "Projects",
+                text: "1. Campus Maintenance path calculation using node visitation penalty and dijkstra's algorithm.<br>2. Personal Portfolio Website."
+            },
+
+            shelf2: {
+                title: "DSA",
+                text: "All algorithms, complexities, and data structures.<br>Languages: C, C++ <br>Frontend: HTML, CSS, JS"
+            },
+        };
+
+        function toggleTheme() {
+            document.body.classList.toggle('night-mode');
+        }
+
+        function openCard(key) {
+            // 1. Set the content based on what was clicked
+            document.getElementById('card-title').innerText = data[key].title;
+            document.getElementById('card-text').innerHTML = data[key].text; // Use innerHTML for <br> tags
+
+            // 2. Show the modal
+            document.getElementById('modal-overlay').classList.add('active');
+
+            // 3. Blur the background
+            document.getElementById('scene').classList.add('blur');
+        }
+
+        function closeCard() {
+            // 1. Hide modal
+            document.getElementById('modal-overlay').classList.remove('active');
+
+            // 2. Un-blur background
+            document.getElementById('scene').classList.remove('blur');
+        }
+
+        // Close if clicking outside the card
+        function closeCardOutside(event) {
+            if (event.target.id === 'modal-overlay') {
+                closeCard();
+            }
+        }
+    </script>
+</body>
+</html>
