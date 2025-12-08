@@ -25,11 +25,9 @@
 </div>
 <script>
     function startExperience() {
-    // 1. Fade out the overlay
     document.getElementById('intro-layer').classList.add('hidden');
     
-    // 2. Optional: If you want to force Day/Night mode on start
-    // document.body.classList.add('night-mode'); 
+    
 }
 </script>
 <script>
@@ -212,5 +210,33 @@ function toggleMenu() {
             }
         }
     </script>
+    <div id="cursor-tooltip"></div>
+    <script>
+window.addEventListener('load', function() {
+    // 1. Create the tooltip div via JS so you don't have to edit HTML
+    const tooltip = document.createElement('div');
+    tooltip.id = 'cursor-tooltip';
+    document.body.appendChild(tooltip);
+
+    // 2. Select all clickable items
+    const interactiveItems = document.querySelectorAll('.item, .book-spine, .start-btn');
+
+    interactiveItems.forEach(item => {
+        item.addEventListener('mouseenter', () => {
+            tooltip.innerText = "CLICK HERE"; 
+            tooltip.classList.add('visible');
+        });
+
+        item.addEventListener('mousemove', (e) => {
+            tooltip.style.left = (e.clientX + 15) + 'px';
+            tooltip.style.top = (e.clientY + 15) + 'px';
+        });
+
+        item.addEventListener('mouseleave', () => {
+            tooltip.classList.remove('visible');
+        });
+    });
+});
+</script>
 </body>
 </html>
